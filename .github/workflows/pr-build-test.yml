@@ -44,6 +44,8 @@ jobs:
           11.0.x
     - name: Restore .NET dependencies
       run: dotnet restore dotnet/GateMonitor.slnx -warnaserror
+    - name: Report stable NuGet updates
+      run: dotnet package list --project dotnet/GateMonitor.slnx --outdated --no-restore
     - name: Build .NET solution
       run: dotnet build dotnet/GateMonitor.slnx --configuration Release --no-restore -warnaserror
     - name: Run .NET tests
