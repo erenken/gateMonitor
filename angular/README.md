@@ -12,7 +12,7 @@ Angular 22 dashboard for monitoring and controlling a Remootio-connected gate.
 
 ## Project Structure
 
-```
+```text
 angular/
 ├── src/                           # Main dashboard app
 │   ├── app/
@@ -35,7 +35,8 @@ angular/
 - Node.js 26 (also used in GitHub Actions)
 - Angular CLI 22 is installed locally by `npm ci`; no global CLI is required.
 
-Dependency ranges are defined in [package.json](package.json), with resolved versions in `package-lock.json`. The workspace uses Angular 22.2 and TypeScript 6.0.
+Dependency ranges are defined in [package.json](package.json), with resolved versions in
+`package-lock.json`. The workspace uses Angular 22.2 and TypeScript 6.0.
 
 ### Install Dependencies
 
@@ -52,7 +53,8 @@ Install only at the Angular workspace root; a separate library install is not ne
 npm start
 ```
 
-`npm start` builds the `remootio-angular` library through its `prestart` hook before launching the dashboard. Navigate to `http://localhost:4200/`.
+`npm start` builds the `remootio-angular` library through its `prestart` hook before launching the
+dashboard. Navigate to `http://localhost:4200/`.
 
 After editing library code, run `npm run buildService` again so the dashboard can use the changes.
 
@@ -75,11 +77,16 @@ this.remootioService.connect({
 });
 ```
 
-Find the keys in the Remootio mobile app's API settings. The browser must be able to reach the device at `ws://{deviceIp}:8080/`.
+Find the keys in the Remootio mobile app's API settings. The browser must be able to reach the
+device at `ws://{deviceIp}:8080/`.
 
-Do not commit real credentials. If you move settings to the git-ignored `src/environments/environment.local.ts`, import that configuration explicitly; the app does not load it automatically. Browser bundles and runtime configuration remain visible to users who can access the app.
+Do not commit real credentials. If you move settings to the git-ignored
+`src/environments/environment.local.ts`, import that configuration explicitly; the app does not load
+it automatically. Browser bundles and runtime configuration remain visible to users who can access
+the app.
 
-The service currently accepts `autoReconnect` in its configuration interface but does not implement automatic reconnection.
+The service currently accepts `autoReconnect` in its configuration interface but does not implement
+automatic reconnection.
 
 ### Camera Image
 
@@ -100,7 +107,10 @@ npx playwright install chromium
 npm test -- --watch=false --browsers=ChromiumHeadless
 ```
 
-Runs both app and library Vitest tests once in headless Chromium. On Linux CI, install browser prerequisites with `npx playwright install --with-deps chromium`. To use an existing Chrome installation, set `CHROME_BIN` to its executable path and retain `ChromiumHeadless` as the browser name.
+Runs both app and library Vitest tests once in headless Chromium. On Linux CI, install browser
+prerequisites with `npx playwright install --with-deps chromium`. To use an existing Chrome
+installation, set `CHROME_BIN` to its executable path and retain `ChromiumHeadless` as the browser
+name.
 
 ### Watch Mode (Local Development)
 
@@ -118,17 +128,23 @@ The `projects/remootio-angular` folder contains a reusable Angular library that 
 - Real-time gate state events
 - Connection state management
 
-See [projects/remootio-angular/README.md](projects/remootio-angular/README.md) for library API documentation.
+See [projects/remootio-angular/README.md](projects/remootio-angular/README.md) for library API
+documentation.
 
 ## CI/CD
 
-The [build/test workflow](../.github/workflows/pr-build-test.yml) builds the dashboard and library, runs headless Vitest tests, and validates npm packaging for pull requests to `main`, manual runs, and reusable release validation.
+The [build/test workflow](../.github/workflows/pr-build-test.yml) builds the dashboard and library,
+runs headless Vitest tests, and validates npm packaging for pull requests to `main`, manual runs,
+and reusable release validation.
 
-Pushes to `main` run the [release workflow](../.github/workflows/dotnet-release.yml), which publishes the built library. See the [publishing guide](../.github/PUBLISHING.md) for version stamping, local package verification, and GitHub OIDC setup.
+Pushes to `main` run the [release workflow](../.github/workflows/dotnet-release.yml), which
+publishes the built library. See the [publishing guide](../.github/PUBLISHING.md) for version
+stamping, local package verification, and GitHub OIDC setup.
 
 ## Dependency Maintenance
 
-Build-script approvals in `package.json` are pinned to the reviewed versions of Parcel watcher, esbuild, lmdb and msgpackr-extract. Review new versions before updating those approvals.
+Build-script approvals in `package.json` are pinned to the reviewed versions of Parcel watcher,
+esbuild, lmdb and msgpackr-extract. Review new versions before updating those approvals.
 
 ## Learn More
 
