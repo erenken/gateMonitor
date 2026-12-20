@@ -42,7 +42,7 @@
 
 	<!-- GitVersion sets $(Version), $(AssemblyVersion), $(InformationalVersion) from git tags -->
 	<ItemGroup>
-		<PackageReference Include="GitVersion.MsBuild" Version="6.8.2">
+		<PackageReference Include="GitVersion.MsBuild" Version="7.0.2">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
 		</PackageReference>
