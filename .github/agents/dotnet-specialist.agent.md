@@ -31,8 +31,8 @@ AppHost, and the GitHub Actions CI/CD pipelines.
    - Config from `wwwroot/appsettings.json` — no secrets committed
 
 4. **Maintain test coverage:**
-   - `myNOC.Tests.Remootio` — MSTest + NSubstitute, matches library TFMs
-   - `GateMonitor.Tests.Blazor` — MSTest + bUnit + NSubstitute, net10.0 only
+   - `myNOC.Tests.Remootio` — MSTest + NSubstitute, net11.0
+   - `GateMonitor.Tests.Blazor` — MSTest + bUnit + NSubstitute, net11.0 only
    - Tests run in `dotnet-build.yml` on every PR
 
 ## Working Rules
