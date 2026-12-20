@@ -6,6 +6,6 @@ builder.AddJavaScriptApp("gate-monitor-angular", "../../angular", "start")
     .WithHttpEndpoint(port: 4200, isProxied: false);
 
 // Blazor WASM SPA — served by the dev server on port 5122
-builder.AddProject<Projects.GateMonitor_Blazor>("gate-monitor-blazor");
+builder.AddDotnetProject("gate-monitor-blazor", "../GateMonitor.Blazor/GateMonitor.Blazor.csproj");
 
 builder.Build().Run();

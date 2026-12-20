@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: validation-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   version:
     name: Determine Version
@@ -44,6 +48,8 @@ jobs:
           11.0.x
     - name: Restore .NET dependencies
       run: dotnet restore dotnet/GateMonitor.slnx -warnaserror
+    - name: Report stable NuGet updates
+      run: dotnet package list --project dotnet/GateMonitor.slnx --outdated --no-restore
     - name: Build .NET solution
       run: dotnet build dotnet/GateMonitor.slnx --configuration Release --no-restore -warnaserror
     - name: Run .NET tests
@@ -84,6 +90,10 @@ jobs:
         cache-dependency-path: angular/package-lock.json
     - name: Install Angular dependencies
       run: npm ci
+    - name: Audit application and library dependencies
+      run: |
+        npm audit
+        npm audit --prefix projects/remootio-angular
     - name: Set library version
       env:
         PACKAGE_VERSION: ${{ needs.version.outputs.semVer }}

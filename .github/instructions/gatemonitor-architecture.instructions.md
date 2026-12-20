@@ -3,6 +3,7 @@ name: GateMonitor Architecture Boundaries
 description: "Use when changing Angular UI components, gate control logic, or remootio-angular integration in this repository. Enforces separation between src app code and projects/remootio-angular control code."
 applyTo: "src/**, projects/remootio-angular/**"
 ---
+
 # GateMonitor Architecture Rules
 
 - Keep UI concerns in src/:

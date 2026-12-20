@@ -2,13 +2,14 @@
 
 ## Purpose
 
-This repository contains two equivalent front-end dashboards for a Remootio-controlled driveway gate, plus a shared .NET library:
+This repository contains two equivalent front-end dashboards for a Remootio-controlled driveway
+gate, plus a shared .NET library:
 
 | Subtree | Stack | Description |
-|---------|-------|-------------|
+| ---------------------------- | --------------------- | ------------------------------------------------- |
 | `angular/` | Angular 22 + RxJS | Original dashboard + remootio-angular NPM library |
-| `dotnet/GateMonitor.Blazor` | Blazor WASM (.NET 10) | Blazor equivalent dashboard |
-| `dotnet/myNOC.Remootio` | .NET 8/10 library | Remootio protocol → NuGet: myNOC.Remootio |
+| `dotnet/GateMonitor.Blazor` | Blazor WASM (.NET 11) | Blazor equivalent dashboard |
+| `dotnet/myNOC.Remootio` | .NET 10/11 library | Remootio protocol → NuGet: myNOC.Remootio |
 | `dotnet/GateMonitor.AppHost` | .NET Aspire | Dev orchestrator for the Blazor app |
 
 ## Project Intent
@@ -21,11 +22,13 @@ This repository contains two equivalent front-end dashboards for a Remootio-cont
 ## Architecture Boundaries
 
 **Angular (`angular/`):**
+
 - UI and page behavior → `src/`
 - Remootio protocol/device communication → `projects/remootio-angular/`
 - Shared types → `remootioInterfaces.ts`
 
 **Blazor / .NET (`dotnet/`):**
+
 - UI and components → `GateMonitor.Blazor/Components/`
 - Remootio protocol, crypto, WebSocket → `myNOC.Remootio/` library only
 - `IRemootioService` is the only public interface components should use
@@ -36,16 +39,19 @@ Do not move low-level protocol logic into UI components in either codebase.
 ## Coding Preferences
 
 - Angular: use Angular and RxJS idioms already present in the repo.
-- Blazor: use `await InvokeAsync(StateHasChanged)` for thread-safe UI updates; dispose event subscriptions.
+- Blazor: use `await InvokeAsync(StateHasChanged)` for thread-safe UI updates; dispose event
+  subscriptions.
 - Keep methods small and readable.
 - Avoid broad refactors unless requested.
-- Keep naming aligned with gate terminology: `gateState`, `openGate`, `closeGate`, `IsOpen`, `Description`.
+- Keep naming aligned with gate terminology: `gateState`, `openGate`, `closeGate`, `IsOpen`,
+  `Description`.
 
 ## Configuration and Secrets
 
 - Never hardcode real credentials (`deviceIp`, `apiSecretKey`, `apiAuthKey`).
 - Angular: placeholders in `home.component.ts`.
-- Blazor: placeholders in `wwwroot/appsettings.json`; use `appsettings.Development.json` for real values locally.
+- Blazor: placeholders in `wwwroot/appsettings.json`; use `appsettings.Development.json` for real
+  values locally.
 
 ## Testing and Validation
 
@@ -56,6 +62,7 @@ Do not move low-level protocol logic into UI components in either codebase.
 ## Documentation Expectations
 
 If behavior changes, update:
+
 - `README.md` (repo overview)
 - `angular/README.md` (Angular dashboard)
 - `angular/projects/remootio-angular/README.md` (Angular library)
@@ -64,11 +71,11 @@ If behavior changes, update:
 ## Agent Guidance
 
 - **Angular UI / remootio-angular**: use the **GateMonitor Specialist** agent.
-- **Blazor / myNOC.Remootio / Aspire / CI pipelines**: use the **GateMonitor .NET Specialist** agent.
+- **Blazor / myNOC.Remootio / Aspire / CI pipelines**: use the **GateMonitor .NET Specialist**
+  agent.
 
 ## Out of Scope Unless Requested
 
 - Replacing Remootio transport/protocol approach.
 - Migrating framework versions.
 - Large design-system or architecture rewrites.
-
