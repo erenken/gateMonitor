@@ -84,6 +84,10 @@ jobs:
         cache-dependency-path: angular/package-lock.json
     - name: Install Angular dependencies
       run: npm ci
+    - name: Audit application and library dependencies
+      run: |
+        npm audit
+        npm audit --prefix projects/remootio-angular
     - name: Set library version
       env:
         PACKAGE_VERSION: ${{ needs.version.outputs.semVer }}
