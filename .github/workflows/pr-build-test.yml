@@ -22,7 +22,7 @@ jobs:
         persist-credentials: false
     - uses: gittools/actions/gitversion/setup@v4.7.0
       with:
-        versionSpec: '6.8.2'
+        versionSpec: '7.0.2'
     - id: gitversion
       uses: gittools/actions/gitversion/execute@v4.7.0
       with:
